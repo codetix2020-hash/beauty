@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sara Beauty Studio — Portafolio & Salón</title>
+  <meta name="description" content="Portafolio elegante para salón de belleza: cortes, color, peinados, maquillaje y tratamientos. Reserva tu cita y realza tu belleza con estilo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  <style>
+:root{
+  --bg:#fdf8f5;
+  --surface:#ffffff;
+  --text:#3d3935;
+  --muted:#8a7f7a;
+  --primary:#e8b4b8;
+  --primary-dark:#d89ca1;
+  --secondary:#f4e4d7;
+  --accent:#ffe5ec;
+  --gold:#d4af7a;
+  --shadow: 0 8px 32px rgba(232, 180, 184, 0.15);
+  --shadow-hover: 0 12px 48px rgba(232, 180, 184, 0.25);
+  --radius: 24px;
+  --radius-sm: 16px;
+}
+
+:root.dark{
+  --bg:#1a1715;
+  --surface:#252220;
+  --text:#f5ede8;
+  --muted:#b8aea9;
+  --primary:#e8b4b8;
+  --primary-dark:#d89ca1;
+  --secondary:#3a342f;
+  --accent:#2d2321;
+  --gold:#d4af7a;
+  --shadow: 0 8px 32px rgba(0,0,0,.4);
+  --shadow-hover: 0 12px 48px rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.7;
+  font-weight:400;
+}
+
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none;transition:all 0.3s ease}
+.container{width:min(1100px, 92%);margin-inline:auto}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  padding:1rem 2rem;
+  border-radius:50px;
+  font-weight:500;
+  font-size:0.95rem;
+  letter-spacing:0.5px;
+  border:2px solid transparent;
+  transition:all 0.3s ease;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  background:#e8b4b8;
+  color:#fff;
+}
+.btn.primary{
+  background:#e8b4b8;
+  color:#fff;
+  border-color:#e8b4b8;
+}
+.btn.primary:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-hover);
+  background:#d89ca1;
+}
+.btn.ghost{
+  background:transparent;
+  border-color:#e8b4b8;
+  color:var(--text);
+}
+.btn.ghost:hover{
+  background:#ffe5ec;
+  border-color:#d89ca1;
+}
+
+.link{
+  border-bottom:1.5px solid #e8b4b8;
+  padding-bottom:2px;
+  transition:all 0.3s ease;
+}
+.link:hover{
+  color:#d89ca1;
+  border-color:#d89ca1;
+}
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(253, 248, 245, 0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(232, 180, 184, 0.2);
+  box-shadow:0 2px 16px rgba(232, 180, 184, 0.08);
+}
+:root.dark .site-header{
+  background:rgba(26, 23, 21, 0.95);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1.2rem 0;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:.8rem;
+  font-weight:600;
+  transition:transform 0.3s ease;
+}
+.brand:hover{
+  transform:scale(1.02);
+}
+.brand .brand-mark{
+  display:inline-grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#e8b4b8;
+  color:#fff;
+  font-family:'Playfair Display', serif;
+  font-size:1.3rem;
+  font-weight:600;
+  box-shadow:0 8px 32px rgba(232, 180, 184, 0.15);
+}
+.brand .brand-name{
+  font-family:'Playfair Display', serif;
+  letter-spacing:.8px;
+  font-size:1.15rem;
+  color:#d89ca1;
+}
+
+.brand--sm .brand-mark{width:42px;height:42px;font-size:1.1rem}
+.brand--sm .brand-name{font-size:1rem}
+
+.main-nav ul{
+  display:flex;
+  gap:0.5rem;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.main-nav a{
+  padding:.7rem 1rem;
+  border-radius:20px;
+  font-weight:500;
+  font-size:0.95rem;
+  transition:all 0.3s ease;
+}
+.main-nav a:hover{
+  background:#ffe5ec;
+  color:#d89ca1;
+}
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  padding:8px;
+}
+.nav-toggle span{
+  width:26px;
+  height:2.5px;
+  background:#e8b4b8;
+  display:block;
+  border-radius:2px;
+  transition:all 0.3s ease;
+}
+
+.cta-wrap{
+  display:flex;
+  gap:.8rem;
+  align-items:center;
+}
+
+.hero{
+  position:relative;
+  min-height:85vh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#3d3935;
+}
+.hero-media{
+  position:absolute;
+  inset:0;
+  background-image:url('https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?auto=compress&cs=tinysrgb&w=1920');
+  background-size:cover;
+  background-position:center;
+  opacity:0.6;
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(232, 180, 184, 0.5), rgba(244, 228, 215, 0.6));
+}
+.hero-content{
+  position:relative;
+  text-align:center;
+  color:#fff;
+  padding:6rem 1rem;
+  max-width:800px;
+  margin:0 auto;
+  z-index:1;
+}
+.hero-title{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(2.8rem, 7vw, 5rem);
+  line-height:1.1;
+  font-weight:600;
+  margin:0 0 1rem 0;
+  text-shadow:0 2px 12px rgba(0,0,0,0.4);
+}
+.hero-title span{
+  color:#ffe5ec;
+  display:block;
+  font-weight:700;
+  font-style:italic;
+}
+.hero-subtitle{
+  margin:1.2rem auto 2rem;
+  max-width:550px;
+  font-size:clamp(1.05rem, 2.5vw, 1.3rem);
+  line-height:1.6;
+  font-weight:400;
+  letter-spacing:0.3px;
+  text-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+.hero-actions{
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:2rem;
+}
+
+.section{padding:100px 0}
+.section.alt{
+  background:#f4e4d7;
+}
+.section-head{
+  margin-bottom:3rem;
+  text-align:center;
+}
+.section-title{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(2rem, 4vw, 2.8rem);
+  font-weight:600;
+  margin:0 0 1rem 0;
+  color:#d89ca1;
+}
+.section-desc{
+  color:var(--muted);
+  max-width:600px;
+  margin:0 auto;
+  font-size:1.05rem;
+  line-height:1.7;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
+  gap:24px;
+  margin-top:2rem;
+}
+.card{
+  background:#ffffff;
+  border-radius:24px;
+  padding:2rem 1.5rem;
+  box-shadow:0 8px 32px rgba(232, 180, 184, 0.15);
+  border:1px solid rgba(232, 180, 184, 0.15);
+  transition:all 0.4s ease;
+  text-align:center;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 12px 48px rgba(232, 180, 184, 0.25);
+  border-color:#e8b4b8;
+}
+.card .icon{
+  font-size:2.5rem;
+  margin-bottom:1rem;
+}
+.card h3{
+  margin:0 0 0.8rem 0;
+  font-family:'Playfair Display', serif;
+  font-size:1.3rem;
+  color:#d89ca1;
+  font-weight:600;
+}
+.card p{
+  margin:0;
+  color:var(--muted);
+  font-size:0.95rem;
+  line-height:1.6;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+  gap:20px;
+  margin-top:2rem;
+}
+.gallery-item{
+  border-radius:24px;
+  box-shadow:0 8px 32px rgba(232, 180, 184, 0.15);
+  overflow:hidden;
+  cursor:pointer;
+  transition:all 0.4s ease;
+  aspect-ratio:4/5;
+  position:relative;
+}
+.gallery-item:hover{
+  transform:scale(1.02);
+  box-shadow:0 12px 48px rgba(232, 180, 184, 0.25);
+}
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.testimonials{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:24px;
+  margin-top:2rem;
+}
+.tcard{
+  background:#ffffff;
+  border-radius:24px;
+  padding:2rem;
+  border:1px solid rgba(232, 180, 184, 0.15);
+  box-shadow:0 8px 32px rgba(232, 180, 184, 0.15);
+  transition:all 0.3s ease;
+}
+.tcard:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 48px rgba(232, 180, 184, 0.25);
+}
+.tcard p{
+  font-size:1.05rem;
+  font-style:italic;
+  color:var(--text);
+  margin:0 0 1.5rem 0;
+  line-height:1.7;
+}
+.tcard p::before{
+  content:'"';
+  font-size:2rem;
+  color:#e8b4b8;
+  font-family:'Playfair Display', serif;
+  margin-right:4px;
+}
+.tmeta{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  margin-top:1.5rem;
+}
+.tmeta img{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #e8b4b8;
+}
+.tmeta strong{
+  display:block;
+  color:#d89ca1;
+  font-weight:600;
+  margin-bottom:2px;
+}
+.tmeta span{
+  font-size:0.9rem;
+  color:var(--muted);
+}
+
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.about-media{
+  border-radius:24px;
+  box-shadow:0 12px 48px rgba(232, 180, 184, 0.25);
+  overflow:hidden;
+}
+.about-media img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.about-content{
+  padding:2rem 0;
+}
+.about-content .section-title{
+  text-align:left;
+  margin-bottom:1.5rem;
+}
+.about-content .section-desc{
+  text-align:left;
+  margin:0 0 2rem 0;
+  font-size:1.1rem;
+  color:var(--text);
+}
+.about-list{
+  margin:2rem 0;
+  display:grid;
+  gap:1rem;
+  list-style:none;
+  padding:0;
+}
+.about-list li{
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  font-size:1.05rem;
+  color:var(--text);
+}
+.about-list li::before{
+  content:'✓';
+  color:#e8b4b8;
+  font-weight:bold;
+  font-size:1.2rem;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:40px;
+  align-items:start;
+}
+.contact-form{
+  background:#ffffff;
+  padding:2.5rem;
+  border-radius:24px;
+  box-shadow:0 8px 32px rgba(232, 180, 184, 0.15);
+  border:1px solid rgba(232, 180, 184, 0.15);
+}
+.contact-form label{
+  display:grid;
+  gap:.6rem;
+  margin-bottom:1.5rem;
+  font-weight:500;
+  color:var(--text);
+  font-size:0.95rem;
+}
+.contact-form input,
+.contact-form textarea{
+  background:#fdf8f5;
+  border:2px solid rgba(232, 180, 184, 0.2);
+  border-radius:16px;
+  padding:1rem 1.2rem;
+  font:inherit;
+  color:var(--text);
+  transition:all 0.3s ease;
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+  outline:none;
+  border-color:#e8b4b8;
+  box-shadow:0 0 0 4px rgba(232, 180, 184, 0.1);
+}
+.form-note{
+  color:var(--muted);
+  font-size:.9rem;
+  margin-top:1rem;
+  font-style:italic;
+}
+.contact-info{
+  background:#ffffff;
+  padding:2.5rem;
+  border-radius:24px;
+  box-shadow:0 8px 32px rgba(232, 180, 184, 0.15);
+  border:1px solid rgba(232, 180, 184, 0.15);
+}
+.info-block{
+  margin-bottom:2rem;
+}
+.info-block h3{
+  margin:0 0 .8rem 0;
+  font-family:'Playfair Display', serif;
+  font-size:1.2rem;
+  color:#d89ca1;
+  font-weight:600;
+}
+.info-block p{
+  margin:0;
+  color:var(--text);
+  line-height:1.7;
+}
+
+.site-footer{
+  border-top:1px solid rgba(232, 180, 184, 0.2);
+  margin-top:60px;
+  padding:40px 0;
+  background:#f4e4d7;
+}
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2rem;
+  flex-wrap:wrap;
+}
+.social{
+  display:flex;
+  gap:1.5rem;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.social a{
+  color:#d89ca1;
+  font-weight:500;
+  font-size:0.95rem;
+  transition:all 0.3s ease;
+}
+.social a:hover{
+  color:#e8b4b8;
+  transform:translateY(-2px);
+}
+.legal{
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.show{
+  opacity:1;
+  transform:none;
+}
+.delay-1{transition-delay:.15s}
+.delay-2{transition-delay:.3s}
+
+@media (max-width: 1000px){
+  .cards{
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .about, .contact-grid{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+  .about-media{
+    order:-1;
+  }
+}
+
+@media (max-width: 680px){
+  .section{padding:70px 0}
+  .cards{grid-template-columns:1fr}
+  .testimonials{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .brand .brand-name{display:none}
+  .hero{min-height:80vh}
+  .hero-content{padding:4rem 1rem}
+  .main-nav ul{
+    display:none;
+    position:absolute;
+    right:1rem;
+    top:70px;
+    background:#ffffff;
+    padding:1rem;
+    border-radius:16px;
+    border:1px solid rgba(232, 180, 184, 0.2);
+    box-shadow:0 12px 48px rgba(232, 180, 184, 0.25);
+    min-width:200px;
+  }
+  .main-nav ul.show{display:grid;gap:.5rem}
+  .nav-toggle{display:flex}
+  .cta-wrap{gap:.5rem}
+  .btn{padding:.8rem 1.5rem;font-size:0.9rem}
+}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Ir al inicio">
+        <span class="brand-mark">SB</span>
+        <span class="brand-name">Sara Beauty Studio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="menu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#sobre">Sobre mí</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="cta-wrap">
+        <button id="themeToggle" class="btn ghost" aria-label="Cambiar tema">🌗</button>
+        <a href="https://wa.me/34600000000?text=Hola%20Sara%2C%20quiero%20reservar%20una%20cita" class="btn primary" target="_blank" rel="noopener noreferrer">Reservar</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-media"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title reveal">Realza tu belleza<br><span>con estilo</span></h1>
+        <p class="hero-subtitle reveal delay-1">Cortes, color, peinados, maquillaje y tratamientos en un espacio cuidado y acogedor.</p>
+        <div class="hero-actions reveal delay-2">
+          <a href="#servicios" class="btn primary">Ver servicios</a>
+          <a href="#contacto" class="btn ghost">Reserva tu cita</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title">Servicios</h2>
+          <p class="section-desc">Experiencias pensadas para cuidar tu imagen y bienestar.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon">✂️</div>
+            <h3>Corte</h3>
+            <p>Estilos modernos y clásicos adaptados a tu rostro. Asesoramiento personalizado.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">🎨</div>
+            <h3>Color</h3>
+            <p>Balayage, babylights y coloración completa con acabados naturales y duraderos.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">💁‍♀️</div>
+            <h3>Peinados</h3>
+            <p>Ondas, recogidos y looks para eventos. Brillo y textura impecables.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">💄</div>
+            <h3>Maquillaje</h3>
+            <p>Social, novias y editorial. Resalta tus rasgos con una piel radiante.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">🌿</div>
+            <h3>Tratamientos</h3>
+            <p>Hidratación profunda, keratina y spa capilar. Cuidado de cejas y pestañas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="section alt">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title">Galería</h2>
+          <p class="section-desc">Un vistazo a nuestro trabajo — estilo lookbook minimalista.</p>
+        </header>
+
+        <div class="gallery">
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Maquillaje profesional" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/3992870/pexels-photo-3992870.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Peinado elegante" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Salón de belleza" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tratamiento capilar" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/3997379/pexels-photo-3997379.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cuidado de uñas" loading="lazy" />
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/3065150/pexels-photo-3065150.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Maquillaje de novia" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testimonios">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title">Reseñas</h2>
+          <p class="section-desc">Lo que dicen nuestras clientas.</p>
+        </header>
+
+        <div class="testimonials">
+          <article class="tcard reveal">
+            <p>Atención impecable y resultados espectaculares. ¡Mi balayage quedó perfecto!</p>
+            <div class="tmeta">
+              <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Cliente Laura" loading="lazy" />
+              <div><strong>Laura M.</strong><span>Color & Peinado</span></div>
+            </div>
+          </article>
+          <article class="tcard reveal">
+            <p>Maquillaje de novia natural y duradero. Supieron captar justo lo que quería.</p>
+            <div class="tmeta">
+              <img src="https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Cliente Ana" loading="lazy" />
+              <div><strong>Ana M.</strong><span>Novias</span></div>
+            </div>
+          </article>
+          <article class="tcard reveal">
+            <p>El spa capilar fue un antes y después para mi pelo. Volveré seguro.</p>
+            <div class="tmeta">
+              <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Cliente Paula" loading="lazy" />
+              <div><strong>Paula G.</strong><span>Tratamientos</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section alt">
+      <div class="container about">
+        <div class="about-media reveal">
+          <img src="https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Profesional de belleza" loading="lazy" />
+        </div>
+        <div class="about-content reveal delay-1">
+          <h2 class="section-title">Sobre mí</h2>
+          <p class="section-desc">Soy Sara, estilista y maquilladora con más de 6 años de experiencia. Mi filosofía es simple: elegancia, naturalidad y cuidado minucioso de cada detalle.</p>
+          <ul class="about-list">
+            <li>Asesoramiento personalizado en imagen.</li>
+            <li>Productos de alta calidad y técnicas actuales.</li>
+            <li>Ambiente cercano, cálido y profesional.</li>
+          </ul>
+          <a href="#contacto" class="btn primary">Hablemos</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title">Contacto & Reserva</h2>
+          <p class="section-desc">Cuéntame qué necesitas y te responderé a la brevedad.</p>
+        </header>
+
+        <div class="contact-grid">
+          <form class="contact-form reveal" name="contacto" method="post">
+            <label>Nombre<input type="text" name="nombre" required placeholder="Tu nombre" /></label>
+            <label>Email<input type="email" name="email" required placeholder="tu@email.com" /></label>
+            <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="¿Qué servicio te interesa?"></textarea></label>
+            <button class="btn primary" type="submit">Enviar</button>
+            <p class="form-note">* Este formulario es de ejemplo. Puedes conectarlo a tu backend o Google Forms.</p>
+          </form>
+
+          <aside class="contact-info reveal delay-1">
+            <div class="info-block">
+              <h3>WhatsApp</h3>
+              <p><a class="link" href="https://wa.me/34600000000?text=Hola%20Sara%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer">+34 600 000 000</a></p>
+            </div>
+            <div class="info-block">
+              <h3>Dirección</h3>
+              <p>Vilanova i la Geltrú, Barcelona</p>
+            </div>
+            <div class="info-block">
+              <h3>Horario</h3>
+              <p>Lun–Vie: 10:00–20:00<br>Sáb: 10:00–14:00</p>
+            </div>
+            <div class="info-block">
+              <h3>Instagram</h3>
+              <p><a class="link" href="https://instagram.com/sarabeauty" aria-label="Abrir Instagram" target="_blank" rel="noopener noreferrer">Sígueme en @sarabeauty</a></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand--sm" href="#top">
+        <span class="brand-mark">SB</span>
+        <span class="brand-name">Sara Beauty Studio</span>
+      </a>
+      <ul class="social">
+        <li><a href="https://instagram.com/sarabeauty" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://tiktok.com/@sarabeauty" aria-label="TikTok" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        <li><a href="https://wa.me/34600000000?text=Hola%20Sara%2C%20quiero%20reservar%20una%20cita" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      </ul>
+      <p class="legal">© <span id="year"></span> Sara Beauty Studio · <a href="#" class="link">Aviso legal</a></p>
+    </div>
+  </footer>
+
+  <script>
+const themeToggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+root.classList.toggle('dark', savedTheme === 'dark');
+themeToggle?.addEventListener('click', () => {
+  root.classList.toggle('dark');
+  const newTheme = root.classList.contains('dark') ? 'dark' : 'light';
+  localStorage.setItem('theme', newTheme);
+});
+
+const navToggle = document.querySelector('.nav-toggle');
+const menu = document.getElementById('menu');
+navToggle?.addEventListener('click', () => {
+  const isOpen = menu.classList.toggle('show');
+  navToggle.setAttribute('aria-expanded', isOpen);
+});
+
+menu?.addEventListener('click', e => {
+  if (e.target.tagName === 'A') {
+    menu.classList.remove('show');
+    navToggle?.setAttribute('aria-expanded', 'false');
+  }
+});
+
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealElements.forEach(el => revealObserver.observe(el));
+
+const yearSpan = document.getElementById('year');
+if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+document.querySelector('.contact-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  alert('Formulario enviado (esto es solo una demostración). Conecta a tu backend o servicio de email.');
+});
+  </script>
+
+</body>
+</html>
